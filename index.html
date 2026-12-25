@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Vocabulary</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 30px 20px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    h1 {
+      text-align: center;
+      color: #38bdf8;
+      margin-bottom: 35px;
+      font-size: 28px;
+    }
+    .word-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .word {
+      font-size: 22px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 14px;
+    }
+    .label {
+      font-size: 12px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 3px;
+    }
+    .meaning {
+      margin-bottom: 12px;
+      color: #e2e8f0;
+    }
+    .example {
+      margin-bottom: 12px;
+      color: #cbd5e1;
+      font-style: italic;
+    }
+    .translation {
+      color: #a5b4fc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>English Vocabulary</h1>
+    <div id="list"></div>
+  </div>
+
+  <script>
+    // =====================================================
+    //  NAYE WORDS YAHAN ADD KARO
+    // =====================================================
+    const words = [
+      // 1-100
+      { word: "Eloquent", meaning: "Apni baat prabhavshali aur saaf tareeke se bolne wala.", example: "She gave an eloquent speech.", translation: "Usne ek prabhavshali bhashan diya." },
+      { word: "Resilient", meaning: "Mushkilon ke baad dobara sambhalne wala.", example: "He remained resilient during difficult times.", translation: "Woh mushkil samay mein bhi khud ko sambhalta raha." },
+      { word: "Ambiguous", meaning: "Aspasht, jiske ek se zyada matlab ho sakte hain.", example: "His answer was ambiguous.", translation: "Uska jawab saaf nahi tha." },
+      { word: "Articulate", meaning: "Apni baat saaf aur achhe tareeke se rakhne wala.", example: "She is an articulate speaker.", translation: "Woh apni baat saaf tareeke se rakhne wali vakta hai." },
+      { word: "Assertive", meaning: "Bina badtameezi ke apni baat confidence se rakhne wala.", example: "Be assertive when you explain your needs.", translation: "Apni zarooratein batate waqt confidence se baat karo." },
+      { word: "Adaptable", meaning: "Nayi paristhitiyon ke hisaab se khud ko dhalne wala.", example: "Our team is adaptable.", translation: "Hamari team badalti paristhitiyon ke hisaab se dhal sakti hai." },
+      { word: "Diligent", meaning: "Mehnati aur dhyan se kaam karne wala.", example: "He is a diligent student.", translation: "Woh ek mehnati student hai." },
+      { word: "Meticulous", meaning: "Chhoti-chhoti details par bhi dhyan dene wala.", example: "She is meticulous about her work.", translation: "Woh apne kaam ki chhoti-chhoti details par bhi dhyan deti hai." },
+      { word: "Prudent", meaning: "Soch-samajhkar faisla lene wala.", example: "It was prudent to save some money.", translation: "Kuchh paise bachakar rakhna samajhdari thi." },
+      { word: "Candid", meaning: "Saaf-saaf aur imaandari se baat karne wala.", example: "She was candid about her mistakes.", translation: "Usne apni galtiyon ke baare mein saaf-saaf bataya." },
+      { word: "Concise", meaning: "Kam shabdon mein saaf baat kehne wala.", example: "Keep your answer concise.", translation: "Apna jawab chhota aur saaf rakho." },
+      { word: "Vague", meaning: "Aspasht, jismein zaroori details saaf na hon.", example: "The instructions were vague.", translation: "Nirdesh saaf nahi the." },
+      { word: "Skeptical", meaning: "Kisi baat par bina saboot aasani se yakeen na karne wala.", example: "I am skeptical about this claim.", translation: "Mujhe is daave par shak hai." },
+      { word: "Credible", meaning: "Bharosemand, jis par yakeen kiya ja sake.", example: "We need a credible source.", translation: "Humein ek bharosemand source chahiye." },
+      { word: "Impartial", meaning: "Nishpaksh, kisi ka pakshpaat na karne wala.", example: "The judge must remain impartial.", translation: "Judge ko nishpaksh rehna chahiye." },
+      { word: "Perceptive", meaning: "Baaton aur badlavon ko jaldi aur gehraai se samajhne wala.", example: "She made a perceptive observation.", translation: "Usne ek aisi baat notice ki jo doosron se chhoot gayi thi." },
+      { word: "Reluctant", meaning: "Anichhuk, koi kaam karne ka mann na hona.", example: "He was reluctant to speak.", translation: "Uska bolne ka mann nahi tha." },
+      { word: "Hesitant", meaning: "Jhijhakne wala, faisla lene mein hichkichata hua.", example: "She was hesitant to ask a question.", translation: "Woh sawal poochhne mein jhijhak rahi thi." },
+      { word: "Persistent", meaning: "Mushkilon ke bawajood koshish jaari rakhne wala.", example: "He was persistent in his efforts.", translation: "Woh apni koshishon mein laga raha." },
+      { word: "Versatile", meaning: "Kai tarah ke kaam karne mein saksham.", example: "This machine is versatile.", translation: "Yeh machine kai tarah ke kaam kar sakti hai." },
+      { word: "Innovative", meaning: "Naye vichaar ya tareeke laane wala.", example: "They developed an innovative product.", translation: "Unhone ek naye tareeke ka product banaya." },
+      { word: "Inventive", meaning: "Naye tareeke sochne wala, rachnatmak.", example: "She is an inventive designer.", translation: "Woh naye tareeke sochne wali designer hai." },
+      { word: "Efficient", meaning: "Kam samay ya saadhanon mein achha kaam karne wala.", example: "This machine is efficient.", translation: "Yeh machine kam saadhanon mein achha kaam karti hai." },
+      { word: "Effective", meaning: "Jo chaha gaya nateeja de, prabhavi.", example: "This method is effective.", translation: "Yeh tareeka achha nateeja deta hai." },
+      { word: "Thorough", meaning: "Poori tarah aur bareeki se kiya gaya.", example: "We need a thorough inspection.", translation: "Humein bareeki se jaanch karni hai." },
+      { word: "Impulsive", meaning: "Bina zyada soche turant faisla karne wala.", example: "He made an impulsive decision.", translation: "Usne bina zyada soche faisla kar liya." },
+      { word: "Rational", meaning: "Tark aur samajh par aadharit.", example: "Try to make a rational decision.", translation: "Tark ke aadhar par faisla lene ki koshish karo." },
+      { word: "Logical", meaning: "Tarkik, jismein sahi tark ho.", example: "Your explanation is logical.", translation: "Tumhari vyakhya tarkik hai." },
+      { word: "Objective", meaning: "Nishpaksh / Lakshya.", example: "Try to be objective. / Our objective is to improve quality.", translation: "Tathyon ke aadhar par nishpaksh rehne ki koshish karo. / Hamara lakshya quality behtar karna hai." },
+      { word: "Subjective", meaning: "Personal vichaar ya pasand par aadharit.", example: "The choice of color is subjective.", translation: "Rang ki pasand har insaan ki apni hoti hai." },
+      { word: "Optimistic", meaning: "Achhe nateeje ki ummeed rakhne wala.", example: "I am optimistic about the future.", translation: "Mujhe bhavishya ko lekar achhi ummeed hai." },
+      { word: "Pessimistic", meaning: "Bure nateeje ki ummeed rakhne wala.", example: "He is pessimistic about the plan.", translation: "Use plan ke safal hone ki kam ummeed hai." },
+      { word: "Pragmatic", meaning: "Vyavaharik, jo asal mein kaam kare us par dhyan dene wala.", example: "We need a pragmatic approach.", translation: "Humein ek vyavaharik tareeka chahiye." },
+      { word: "Strategic", meaning: "Lakshya haasil karne ke liye soch-samajhkar tay kiya gaya.", example: "We made a strategic decision.", translation: "Humne apne lakshya ko dhyan mein rakhkar faisla liya." },
+      { word: "Initiative", meaning: "Pehal, khud se pehla kadam uthana.", example: "She took the initiative to lead the team.", translation: "Usne team ki aguvaai karne ki pehal ki." },
+      { word: "Proactive", meaning: "Samasya aane se pehle khud kadam uthane wala.", example: "Be proactive about solving problems.", translation: "Samasyaon ko suljhane ke liye khud pehle kadam uthao." },
+      { word: "Reactive", meaning: "Kisi ghatna ke hone ke baad pratikriya dene wala.", example: "His approach was reactive.", translation: "Woh samasya hone ke baad hi kadam uthata tha." },
+      { word: "Consistent", meaning: "Lagataar ek jaise tareeke se kaam karne wala.", example: "Be consistent with your studies.", translation: "Apni padhai mein lagataar bane raho." },
+      { word: "Steadfast", meaning: "Apne iraade par mazbooti se tika hua.", example: "She remained steadfast in her decision.", translation: "Woh apne faisle par mazbooti se tiki rahi." },
+      { word: "Disciplined", meaning: "Anushasit, niyamon ka paalan karne wala.", example: "He is disciplined in his work.", translation: "Woh apne kaam mein anushasit hai." },
+      { word: "Accountable", meaning: "Apne kaam aur faislon ke liye jawabdeh.", example: "You are accountable for your actions.", translation: "Tum apne kaamon ke liye jawabdeh ho." },
+      { word: "Responsible", meaning: "Zimmedar, jis par kisi kaam ki zimmedari ho.", example: "She is responsible for the team.", translation: "Woh team ki zimmedar hai." },
+      { word: "Reliable", meaning: "Bharose ke layak.", example: "We need a reliable supplier.", translation: "Humein ek bharosemand supplier chahiye." },
+      { word: "Trustworthy", meaning: "Jis par bharosa kiya ja sake.", example: "He is a trustworthy person.", translation: "Woh ek bharosemand insaan hai." },
+      { word: "Transparent", meaning: "Saaf aur khula / Paardarshi.", example: "The company is transparent about its fees. / The glass is transparent.", translation: "Company apni fees ke baare mein saaf-saaf batati hai. / Kaanch ke aar-paar dikhta hai." },
+      { word: "Authentic", meaning: "Asli, pramanik.", example: "This is an authentic painting.", translation: "Yeh ek asli painting hai." },
+      { word: "Genuine", meaning: "Asli ya sachcha.", example: "She showed genuine interest.", translation: "Usne sachchi dilchaspi dikhayi." },
+      { word: "Sincere", meaning: "Dil se sachcha aur imaandaar.", example: "He gave a sincere apology.", translation: "Usne dil se maafi maangi." },
+      { word: "Humble", meaning: "Vinamra, ghamand na karne wala.", example: "Stay humble after success.", translation: "Safalta ke baad bhi vinamra raho." },
+      { word: "Arrogant", meaning: "Ghamandi, khud ko doosron se behtar samajhne wala.", example: "He sounded arrogant.", translation: "Uski baaton mein ghamand tha." },
+      { word: "Confident", meaning: "Khud par bharosa rakhne wala.", example: "She feels confident about the interview.", translation: "Use interview ko lekar khud par bharosa hai." },
+      { word: "Insecure", meaning: "Khud par bharose ki kami mehsoos karne wala.", example: "He felt insecure about his speaking skills.", translation: "Use apni bolne ki kshamta par bharosa nahi tha." },
+      { word: "Courageous", meaning: "Himmatwala, bahadur.", example: "It was a courageous choice.", translation: "Woh ek himmatbhara faisla tha." },
+      { word: "Cautious", meaning: "Saavdhan, khatre se bachne ke liye satark.", example: "Be cautious when signing a contract.", translation: "Contract sign karte waqt saavdhan raho." },
+      { word: "Vigilant", meaning: "Khatre ya badlav ke prati lagataar satark.", example: "Stay vigilant during the inspection.", translation: "Jaanch ke dauraan satark raho." },
+      { word: "Observant", meaning: "Cheezon ko dhyan se dekhne aur notice karne wala.", example: "An observant person notices small changes.", translation: "Dhyan dene wala insaan chhote badlav bhi notice karta hai." },
+      { word: "Curious", meaning: "Kuchh jaanne ki ichchha rakhne wala, jigyaasu.", example: "I am curious about manufacturing.", translation: "Mujhe manufacturing ke baare mein jaanne ki ichchha hai." },
+      { word: "Inquisitive", meaning: "Sawal poochhkar gehraai se jaanne wala.", example: "She has an inquisitive mind.", translation: "Woh sawal poochhkar cheezon ko gehraai se samajhna chahti hai." },
+      { word: "Insightful", meaning: "Gehri samajh dikhane wala.", example: "That was an insightful question.", translation: "Woh gehri samajh dikhane wala sawal tha." },
+      { word: "Insight", meaning: "Gehri samajh, kisi baat ki khaas jankari.", example: "The survey gave us insight into customer needs.", translation: "Survey se humein customers ki zarooraton ki gehri samajh mili." },
+      { word: "Perspective", meaning: "Nazariya, kisi baat ko dekhne ka tareeka.", example: "Try to understand his perspective.", translation: "Uska nazariya samajhne ki koshish karo." },
+      { word: "Interpretive", meaning: "Kisi cheez ka matlab samajhne ya samjhane se sambandhit.", example: "The class discussed interpretive methods.", translation: "Class mein matlab samajhne ke tareekon par charcha hui." },
+      { word: "Empathy", meaning: "Doosre insaan ki bhavnaon ko samajhne ki kshamta.", example: "Empathy helps build trust.", translation: "Doosron ki bhavnaon ko samajhne se bharosa banta hai." },
+      { word: "Sympathy", meaning: "Kisi ke dukh ya mushkil par hamdardi.", example: "I expressed my sympathy.", translation: "Maine apni hamdardi zahir ki." },
+      { word: "Compassion", meaning: "Doosron ki takleef samajhkar madad karne ki bhavna.", example: "She treated everyone with compassion.", translation: "Usne sabke saath daya aur samvedansheelta se vyavahar kiya." },
+      { word: "Integrity", meaning: "Imaandari aur apne naitik siddhanton par tikna.", example: "Integrity is important in business.", translation: "Business mein imaandari aur naitikta zaroori hai." },
+      { word: "Ethical", meaning: "Naitik, sahi aur galat ke siddhanton ke mutabik.", example: "We follow ethical business practices.", translation: "Hum business mein naitik tareeke apnate hain." },
+      { word: "Forthright", meaning: "Bina baat ghumaye saaf-saaf bolne wala.", example: "He was forthright about the problem.", translation: "Usne samasya ke baare mein bina baat ghumaye saaf-saaf bataya." },
+      { word: "Persuasive", meaning: "Apni baat se kisi ko raazi karne mein saksham.", example: "She gave a persuasive argument.", translation: "Usne aisi daleel di jo raazi karne wali thi." },
+      { word: "Convince", meaning: "Kisi ko yakeen dilana, raazi karna.", example: "I convinced him to try again.", translation: "Maine use dobara koshish karne ke liye raazi kiya." },
+      { word: "Negotiate", meaning: "Baatcheet se sharton par sahmati banane ki koshish karna.", example: "We need to negotiate the price.", translation: "Humein keemat par baatcheet karni hai." },
+      { word: "Compromise", meaning: "Samjhauta karna / Quality ko kamzor karna.", example: "We agreed to compromise. / Do not compromise quality.", translation: "Hum samjhauta karne ke liye raazi hue. / Quality se samjhauta mat karo." },
+      { word: "Resolve", meaning: "Samasya suljhana / Pakka iraada karna.", example: "We resolved the issue. / I resolved to study daily.", translation: "Humne samasya suljha li. / Maine roz padhne ka pakka iraada kiya." },
+      { word: "Dispute", meaning: "Vivaad / Kisi daave ko chunauti dena.", example: "They settled the dispute. / I dispute his claim.", translation: "Unhone vivaad suljha liya. / Main uske daave ko sahi nahi maanta." },
+      { word: "Objection", meaning: "Aapatti, kisi baat par virodh.", example: "I have no objection to the plan.", translation: "Mujhe plan par koi aapatti nahi hai." },
+      { word: "Clarify", meaning: "Kisi baat ko saaf karna.", example: "Please clarify your point.", translation: "Kripya apni baat saaf karo." },
+      { word: "Elaborate", meaning: "Detail mein samjhana / Bahut bareeki se bana hua.", example: "Can you elaborate on this idea? / They created an elaborate design.", translation: "Kya tum is idea ko detail mein samjha sakte ho? / Unhone bahut bareeki se bana design taiyar kiya." },
+      { word: "Interpret", meaning: "Kisi baat ka matlab samajhna ya batana.", example: "People interpret the message differently.", translation: "Log message ka matlab alag-alag tareeke se samajhte hain." },
+      { word: "Infer", meaning: "Maujood jankari se nateeja nikalna.", example: "We can infer the cause from the data.", translation: "Hum data se kaaran ka andaaza laga sakte hain." },
+      { word: "Assume", meaning: "Bina pakke saboot ke maan lena.", example: "Do not assume that everyone agrees.", translation: "Yeh mat maan lo ki sab log raazi hain." },
+      { word: "Evaluate", meaning: "Quality ya value ka mulyankan karna.", example: "We must evaluate the options.", translation: "Humein options ka mulyankan karna chahiye." },
+      { word: "Assess", meaning: "Sthiti ya kshamta ka aakalan karna.", example: "We need to assess the risk.", translation: "Humein khatre ka aakalan karna hai." },
+      { word: "Analyse", meaning: "Bareeki se vishleshan karna.", example: "Analyse the sales data.", translation: "Sales data ka bareeki se vishleshan karo." },
+      { word: "Determine", meaning: "Pata lagana ya tay karna.", example: "We need to determine the cause.", translation: "Humein kaaran ka pata lagana hai." },
+      { word: "Relevant", meaning: "Maujooda baat se sambandhit.", example: "Please provide relevant information.", translation: "Kripya isi vishay se judi jankari do." },
+      { word: "Significant", meaning: "Mahatvapurn ya kaafi bada.", example: "Sales showed a significant increase.", translation: "Sales mein kaafi badhotri hui." },
+      { word: "Substantial", meaning: "Kaafi zyada, mahatvapurn matra mein.", example: "The project requires substantial investment.", translation: "Is project ke liye kaafi investment chahiye." },
+      { word: "Potential", meaning: "Sambhavana / Sambhavit.", example: "This business has potential. / We identified a potential problem.", translation: "Is business mein aage badhne ki sambhavana hai. / Humne ek sambhavit samasya pehchani." },
+      { word: "Feasible", meaning: "Jo asal mein karna mumkin ho.", example: "Is this plan feasible?", translation: "Kya yeh plan asal mein poora kiya ja sakta hai?" },
+      { word: "Viable", meaning: "Jo vyavaharik taur par chalne layak ho.", example: "We need a viable business model.", translation: "Humein aisa business model chahiye jo chal sake." },
+      { word: "Scarce", meaning: "Kam matra mein milne wala, durlabh.", example: "Clean water is scarce here.", translation: "Yahan saaf paani kam milta hai." },
+      { word: "Abundant", meaning: "Bharpoor matra mein milne wala.", example: "The region has abundant resources.", translation: "Is ilaake mein saadhan bharpoor hain." },
+      { word: "Obtain", meaning: "Praapt karna, haasil karna.", example: "You must obtain permission first.", translation: "Tumhe pehle ijazat leni hogi." },
+      { word: "Acquire", meaning: "Kisi cheez ko haasil karna ya seekhna.", example: "I want to acquire new skills.", translation: "Main naye hunar seekhna chahta hoon." },
+      { word: "Maintain", meaning: "Achhi sthiti mein banaye rakhna / Dekhbhaal karna.", example: "We must maintain quality. / We maintain our machines regularly.", translation: "Humein quality banaye rakhni chahiye. / Hum apni machines ki niyamit dekhbhaal karte hain." },
+      { word: "Enhance", meaning: "Gunvatta ya asar ko aur behtar banana.", example: "This change will enhance performance.", translation: "Yeh badlav performance ko aur behtar karega." },
+      { word: "Overcome", meaning: "Mushkil ya rukawat par kaabu paana.", example: "We can overcome this challenge.", translation: "Hum is chunauti par kaabu paa sakte hain." },
+      { word: "Adapt", meaning: "Nayi paristhiti ke hisaab se dhalna.", example: "Businesses must adapt to change.", translation: "Businesses ko badlav ke hisaab se dhalna chahiye." },
+      { word: "Anticipate", meaning: "Pehle se andaaza lagana.", example: "We anticipate higher demand.", translation: "Humein zyada demand hone ka pehle se andaaza hai." },
+      { word: "Prioritize", meaning: "Kisi cheez ko pehle mahatva dena.", example: "Prioritize your most important tasks.", translation: "Apne sabse zaroori kaamon ko pehle mahatva do." },
+
+      // 101-200
+      { word: "Acquirement", meaning: "Kisi hunar ya cheez ko haasil karne ki prakriya.", example: "The acquirement of new skills takes time.", translation: "Naye hunar haasil karne mein samay lagta hai." },
+      { word: "Abandon", meaning: "Kisi cheez ko chhod dena ya tyag dena.", example: "Never abandon your goals.", translation: "Apne lakshyon ko kabhi mat chhodo." },
+      { word: "Abolish", meaning: "Kisi niyam ya pratha ko poori tarah khatam kar dena.", example: "They decided to abolish the old rule.", translation: "Unhone purane niyam ko khatam karne ka faisla kiya." },
+      { word: "Abrupt", meaning: "Achanak, bina kisi chetavani ke hone wala.", example: "The meeting came to an abrupt end.", translation: "Meeting achanak khatam ho gayi." },
+      { word: "Absorb", meaning: "Sokh lena / Jankari ko samajhkar grahan karna.", example: "This fabric can absorb water. / I need time to absorb the information.", translation: "Yeh kapda paani sokh sakta hai. / Mujhe jankari samajhne ke liye samay chahiye." },
+      { word: "Abstract", meaning: "Aisa vichaar jo physical cheez ke bajay concept se sambandhit ho.", example: "Freedom is an abstract concept.", translation: "Azaadi ek amurta vichaar hai." },
+      { word: "Accelerate", meaning: "Kisi kaam ya gati ko tez karna.", example: "We need to accelerate production.", translation: "Humein production ki gati tez karni hai." },
+      { word: "Accomplish", meaning: "Kisi kaam ya lakshya ko safalta se poora karna.", example: "I want to accomplish my goals.", translation: "Main apne lakshya poore karna chahta hoon." },
+      { word: "Accumulate", meaning: "Dheere-dheere jama karna.", example: "He accumulated enough money to start a shop.", translation: "Usne dukaan shuru karne ke liye dheere-dheere kaafi paise jama kiye." },
+      { word: "Accurate", meaning: "Bilkul sahi, jismein galti na ho.", example: "Your calculations are accurate.", translation: "Tumhari ganana sahi hai." },
+      { word: "Acknowledge", meaning: "Kisi baat ko maanna ya uski maujoodgi sweekar karna.", example: "He acknowledged his mistake.", translation: "Usne apni galti maani." },
+      { word: "Adequate", meaning: "Zaroorat ke hisaab se paryaapt.", example: "We have adequate resources.", translation: "Hamare paas zaroorat ke mutabik saadhan hain." },
+      { word: "Adhere", meaning: "Kisi niyam ya samjhaute ka paalan karna.", example: "All employees must adhere to the rules.", translation: "Sabhi employees ko niyamon ka paalan karna chahiye." },
+      { word: "Adjacent", meaning: "Kisi cheez ke bilkul bagal mein sthit.", example: "The warehouse is adjacent to the factory.", translation: "Godown factory ke bilkul bagal mein hai." },
+      { word: "Adjust", meaning: "Paristhiti ya zaroorat ke hisaab se badlav karna.", example: "We need to adjust the schedule.", translation: "Humein schedule mein badlav karna hai." },
+      { word: "Admire", meaning: "Kisi ki khoobiyon ki tareef ya samman karna.", example: "I admire her determination.", translation: "Main uske pakke iraade ki kadar karta hoon." },
+      { word: "Advocate", meaning: "Kisi vichaar ka samarthan karna / Samarthak.", example: "They advocate fair wages. / She is an advocate for education.", translation: "Woh uchit vetan ka samarthan karte hain. / Woh shiksha ki samarthak hai." },
+      { word: "Allocate", meaning: "Kisi kaam ke liye paise, samay ya saadhan nirdharit karna.", example: "We allocated funds for new machines.", translation: "Humne nayi machines ke liye paise nirdharit kiye." },
+      { word: "Alter", meaning: "Kisi cheez mein badlav karna.", example: "We need to alter the design.", translation: "Humein design mein badlav karna hai." },
+      { word: "Alternative", meaning: "Kisi cheez ki jagah istemal kiya ja sakne wala doosra vikalp.", example: "We need an alternative supplier.", translation: "Humein ek doosra supplier chahiye." },
+      { word: "Ample", meaning: "Zaroorat se zyada ya kaafi matra mein.", example: "We have ample time to prepare.", translation: "Hamare paas taiyari ke liye kaafi samay hai." },
+      { word: "Annual", meaning: "Har saal hone wala, varshik.", example: "The company published its annual report.", translation: "Company ne apni varshik report prakashit ki." },
+      { word: "Apparent", meaning: "Jo saaf nazar aaye ya spasht lage.", example: "The reason became apparent later.", translation: "Kaaran baad mein saaf hua." },
+      { word: "Appeal", meaning: "Anurodh karna / Aakarshan hona.", example: "They appealed for help. / This design appeals to customers.", translation: "Unhone madad ke liye anurodh kiya. / Yeh design customers ko aakarshit karta hai." },
+      { word: "Appoint", meaning: "Kisi ko kisi pad ya zimmedari par niyukt karna.", example: "They appointed a new manager.", translation: "Unhone ek naya manager niyukt kiya." },
+      { word: "Apprehensive", meaning: "Aane wali kisi baat ko lekar chintit ya ghabraya hua.", example: "She felt apprehensive before the interview.", translation: "Woh interview se pehle chintit thi." },
+      { word: "Appropriate", meaning: "Paristhiti ke hisaab se uchit.", example: "Wear appropriate clothes for the meeting.", translation: "Meeting ke liye uchit kapde pehno." },
+      { word: "Approve", meaning: "Kisi cheez ko manzoori dena.", example: "The manager approved our proposal.", translation: "Manager ne hamare proposal ko manzoori di." },
+      { word: "Arise", meaning: "Kisi samasya ya sthiti ka paida hona.", example: "Problems may arise during production.", translation: "Production ke dauraan samasyaen paida ho sakti hain." },
+      { word: "Arrange", meaning: "Kisi cheez ka intezam ya vyavastha karna.", example: "We arranged transport for the goods.", translation: "Humne saamaan ke transport ka intezam kiya." },
+      { word: "Assign", meaning: "Kisi ko kaam ya zimmedari saunpna.", example: "The manager assigned me a task.", translation: "Manager ne mujhe ek kaam saunpa." },
+      { word: "Assure", meaning: "Kisi ko bharosa dilana.", example: "I assure you that the order is ready.", translation: "Main tumhe bharosa dilata hoon ki order taiyar hai." },
+      { word: "Attain", meaning: "Kisi lakshya ya star tak pahunchna.", example: "She attained a high level of skill.", translation: "Usne hunar ka uncha star haasil kiya." },
+      { word: "Attempt", meaning: "Kisi kaam ko karne ki koshish karna.", example: "He attempted to solve the problem.", translation: "Usne samasya suljhane ki koshish ki." },
+      { word: "Attribute", meaning: "Shrey dena / Visheshta.", example: "We attribute our success to teamwork. / Patience is an important attribute.", translation: "Hum apni safalta ka shrey teamwork ko dete hain. / Dhairya ek mahatvapurn visheshta hai." },
+      { word: "Bargain", meaning: "Mol-bhaav karna / Faayde ki keemat.", example: "We bargained with the seller. / This machine was a bargain.", translation: "Humne seller ke saath mol-bhaav kiya. / Yeh machine faayde ki keemat par mili." },
+      { word: "Barrier", meaning: "Rukawat jo aage badhne se roke.", example: "Lack of capital is a major barrier.", translation: "Capital ki kami ek badi rukawat hai." },
+      { word: "Beneficial", meaning: "Faaydemand.", example: "Regular practice is beneficial.", translation: "Niyamit practice faaydemand hai." },
+      { word: "Benefit", meaning: "Faayda ya laabh.", example: "Local production has many benefits.", translation: "Sthaniya production ke kai faayde hain." },
+      { word: "Bias", meaning: "Kisi taraf jhukav ya pakshpaat.", example: "We should avoid personal bias.", translation: "Humein vyaktigat pakshpaat se bachna chahiye." },
+      { word: "Brief", meaning: "Chhota aur sankshipt / Jankari dena.", example: "Give me a brief explanation. / Please brief the team on the plan.", translation: "Mujhe sankshipt vyakhya do. / Kripya team ko plan ki zaroori jankari do." },
+      { word: "Burden", meaning: "Bojh ya bhaari zimmedari.", example: "High expenses became a burden.", translation: "Zyada kharch ek bojh ban gaye." },
+      { word: "Capacity", meaning: "Kshamta.", example: "The factory has limited capacity.", translation: "Factory ki production kshamta seemit hai." },
+      { word: "Cease", meaning: "Kisi kaam ko rok dena ya band karna.", example: "The company ceased operations.", translation: "Company ne apna kaam band kar diya." },
+      { word: "Challenge", meaning: "Chunauti / Chunauti dena.", example: "Starting a business is a challenge. / She challenged the decision.", translation: "Business shuru karna ek chunauti hai. / Usne faisle ko chunauti di." },
+      { word: "Circumstance", meaning: "Kisi ghatna ke aas-paas ki paristhiti.", example: "We must consider every circumstance.", translation: "Humein har paristhiti par vichaar karna chahiye." },
+      { word: "Coherent", meaning: "Jiski baatein aapas mein judi hui aur samajhne mein saaf hon.", example: "His explanation was coherent.", translation: "Uski vyakhya saaf aur tark ke saath judi hui thi." },
+      { word: "Collaborate", meaning: "Kisi ke saath milkar kaam karna.", example: "We collaborate with local suppliers.", translation: "Hum local suppliers ke saath milkar kaam karte hain." },
+      { word: "Commence", meaning: "Kisi kaam ko shuru karna.", example: "Production will commence on Monday.", translation: "Production Somvaar ko shuru hoga." },
+      { word: "Commit", meaning: "Pakka vaada karna / Galti karna.", example: "I commit to completing this project. / He committed a serious error.", translation: "Main is project ko poora karne ka pakka vaada karta hoon. / Usne ek gambhir galti ki." },
+      { word: "Compel", meaning: "Kisi ko kuchh karne ke liye majboor karna.", example: "The situation compelled us to change our plans.", translation: "Paristhiti ne humein apne plans badalne par majboor kiya." },
+      { word: "Competent", meaning: "Kisi kaam ko achhe se karne ke layak.", example: "We need a competent tailor.", translation: "Humein ek kaabil darzi chahiye." },
+      { word: "Comply", meaning: "Kisi niyam ya nirdesh ka paalan karna.", example: "The factory must comply with safety rules.", translation: "Factory ko suraksha ke niyamon ka paalan karna hoga." },
+      { word: "Conceal", meaning: "Kisi cheez ko chhupana.", example: "He tried to conceal his disappointment.", translation: "Usne apni nirasha chhupane ki koshish ki." },
+      { word: "Conclude", meaning: "Nateeja nikalna / Samaapt karna.", example: "We concluded that costs were too high. / Let us conclude the meeting.", translation: "Hum is nateeje par pahunche ki kharche bahut zyada the. / Chalo meeting samaapt karte hain." },
+      { word: "Conduct", meaning: "Kaam karna / Vyavahaar.", example: "We conducted a market survey. / Professional conduct is important.", translation: "Humne market ka survey kiya. / Kaam ke dauraan achha vyavahaar zaroori hai." },
+      { word: "Confirm", meaning: "Kisi baat ki pushti karna.", example: "Please confirm the delivery date.", translation: "Kripya delivery ki tareekh ki pushti karo." },
+      { word: "Confront", meaning: "Kisi samasya ya vyakti ka seedhe saamna karna.", example: "We must confront the problem.", translation: "Humein samasya ka seedhe saamna karna hoga." },
+      { word: "Consider", meaning: "Kisi baat par soch-vichaar karna.", example: "Consider all the costs first.", translation: "Pehle sabhi kharchon par soch-vichaar karo." },
+      { word: "Constructive", meaning: "Sudhaar laane mein madad karne wala.", example: "She gave constructive feedback.", translation: "Usne sudhaar mein madad karne wali salah di." },
+      { word: "Consume", meaning: "Istemal karke kharch karna.", example: "This machine consumes a lot of electricity.", translation: "Yeh machine bahut bijli kharch karti hai." },
+      { word: "Contemplate", meaning: "Kisi baat par gehraai se sochna.", example: "I am contemplating a new business idea.", translation: "Main ek naye business idea par gehraai se soch raha hoon." },
+      { word: "Contradict", meaning: "Kisi baat ke vipreet kehna ya uska khandan karna.", example: "The facts contradict his statement.", translation: "Tathya uske bayan ke vipreet hain." },
+      { word: "Contribute", meaning: "Kisi kaam mein apna yogdaan dena.", example: "Everyone contributed to the project.", translation: "Sabhi ne project mein apna yogdaan diya." },
+      { word: "Controversial", meaning: "Jis par logon ke beech kaafi matbhed ho.", example: "The proposal was controversial.", translation: "Us proposal par logon mein kaafi matbhed the." },
+      { word: "Convey", meaning: "Kisi baat ya bhavna ko doosron tak pahunchana.", example: "I could not convey my message clearly.", translation: "Main apni baat saaf tareeke se nahi pahuncha saka." },
+      { word: "Cooperate", meaning: "Kisi ke saath sahyog karna.", example: "The suppliers agreed to cooperate.", translation: "Suppliers sahyog karne ke liye raazi hue." },
+      { word: "Coordinate", meaning: "Alag-alag kaamon ya logon ke beech taal-mel banana.", example: "She coordinates the work of three teams.", translation: "Woh teen teams ke kaam ke beech taal-mel banati hai." },
+      { word: "Core", meaning: "Kisi cheez ka mukhya ya sabse zaroori hissa.", example: "Quality is at the core of our business.", translation: "Quality hamare business ka mukhya hissa hai." },
+      { word: "Crucial", meaning: "Behad mahatvapurn, jiske upar nateeja nirbhar ho.", example: "Timing is crucial for delivery.", translation: "Delivery ke liye sahi samay behad mahatvapurn hai." },
+      { word: "Decline", meaning: "Kam hona / Mana karna.", example: "Sales declined last month. / He declined the offer.", translation: "Pichhle mahine sales kam hui. / Usne offer ko mana kar diya." },
+      { word: "Dedicate", meaning: "Kisi uddeshya ke liye samay ya mehnat samarpit karna.", example: "I dedicate two hours to studying.", translation: "Main padhai ke liye do ghante deta hoon." },
+      { word: "Deficient", meaning: "Jismein zaroori cheez ki kami ho.", example: "The report is deficient in detail.", translation: "Report mein zaroori details ki kami hai." },
+      { word: "Deliberate", meaning: "Jaanboojhkar / Dhyan se vichaar karna.", example: "It was a deliberate choice. / We deliberated over the proposal.", translation: "Yeh jaanboojhkar kiya gaya chunav tha. / Humne proposal par dhyan se vichaar kiya." },
+      { word: "Deliver", meaning: "Saamaan pahunchana / Nateeja dena.", example: "We deliver goods to local shops. / The team delivered excellent results.", translation: "Hum local dukaanon tak saamaan pahunchate hain. / Team ne bahut achhe nateeje diye." },
+      { word: "Demand", meaning: "Maang / Zor se maang karna.", example: "Demand for shirts increased. / Customers demanded a refund.", translation: "Shirts ki maang badh gayi. / Customers ne paise wapas dene ki maang ki." },
+      { word: "Depend", meaning: "Kisi vyakti ya cheez par nirbhar hona.", example: "Our success depends on quality.", translation: "Hamari safalta quality par nirbhar hai." },
+      { word: "Depict", meaning: "Kisi cheez ko tasveer ya shabdon mein dikhana.", example: "The chart depicts monthly sales.", translation: "Chart mahine ki sales dikhata hai." },
+      { word: "Deteriorate", meaning: "Sthiti ya quality ka bigadna.", example: "Fabric quality may deteriorate over time.", translation: "Samay ke saath kapde ki quality bigad sakti hai." },
+      { word: "Devise", meaning: "Naya plan ya tareeka banana.", example: "We devised a cheaper production method.", translation: "Humne production ka ek sasta tareeka banaya." },
+      { word: "Diminish", meaning: "Dheere-dheere kam hona ya karna.", example: "The delay diminished our chances of success.", translation: "Deri ne hamari safalta ke mauke kam kar diye." },
+      { word: "Disclose", meaning: "Kisi jankari ko saamne lana ya batana.", example: "The seller disclosed all the costs.", translation: "Seller ne saare kharche bata diye." },
+      { word: "Dismiss", meaning: "Nazarandaaz karna / Naukri se nikaalna.", example: "Do not dismiss useful advice. / The company dismissed the employee.", translation: "Kaam ki salah ko nazarandaaz mat karo. / Company ne employee ko naukri se nikaal diya." },
+      { word: "Distinct", meaning: "Doosron se saaf taur par alag.", example: "Each brand has a distinct identity.", translation: "Har brand ki ek alag pehchaan hoti hai." },
+      { word: "Distinguish", meaning: "Do cheezon ke beech antar pehchanna.", example: "It is hard to distinguish these fabrics.", translation: "In kapdon ke beech antar pehchanna mushkil hai." },
+      { word: "Distribute", meaning: "Saamaan ko alag-alag logon ya jagahon tak baantna.", example: "We distribute clothes across the district.", translation: "Hum poore district mein kapde baantte aur supply karte hain." },
+      { word: "Diverse", meaning: "Alag-alag tarah ka, vividhta wala.", example: "The shop offers diverse products.", translation: "Dukaan mein alag-alag tarah ke products milte hain." },
+      { word: "Domestic", meaning: "Apne desh ke andar ka / Ghar se sambandhit.", example: "We sell to the domestic market. / She manages domestic responsibilities.", translation: "Hum desh ke andar ke market mein bechte hain. / Woh ghar ki zimmedariyan sambhalti hai." },
+      { word: "Emphasize", meaning: "Kisi baat par khaas zor dena.", example: "We emphasize product quality.", translation: "Hum product ki quality par khaas zor dete hain." },
+      { word: "Enable", meaning: "Kisi kaam ko mumkin banana ya kshamta dena.", example: "This software enables faster planning.", translation: "Yeh software tez planning karna mumkin banata hai." },
+      { word: "Encounter", meaning: "Kisi vyakti ya samasya se saamna hona.", example: "We encountered several problems.", translation: "Hamare saamne kai samasyaen aayi." },
+      { word: "Encourage", meaning: "Kisi ko hausla dena ya protsahit karna.", example: "Good teachers encourage questions.", translation: "Achhe teachers sawal poochhne ke liye protsahit karte hain." },
+      { word: "Endure", meaning: "Kisi mushkil ko sehna ya lambe samay tak tika rehna.", example: "They endured a difficult year.", translation: "Unhone ek mushkil saal saha." },
+      { word: "Ensure", meaning: "Yeh pakka karna ki koi cheez sahi tareeke se ho.", example: "Ensure that every order is checked.", translation: "Yeh pakka karo ki har order ki jaanch ho." },
+      { word: "Establish", meaning: "Kisi business, niyam ya vyavastha ko sthapit karna.", example: "We plan to establish a clothing factory.", translation: "Hum ek kapda factory sthapit karne ki yojana bana rahe hain." },
+
+      // 201-300
+      { word: "Flourish", meaning: "Achhi tarah se tarakki karna ya phalna-phoolna.", example: "Small businesses flourish in this area.", translation: "Is ilaake mein chhote businesses achhi tarah tarakki karte hain." },
+      { word: "Foster", meaning: "Kisi cheez ko badhava dena.", example: "Good leaders foster teamwork.", translation: "Achhe leaders teamwork ko badhava dete hain." },
+      { word: "Formidable", meaning: "Bahut taakatwar ya jisse muqabla karna mushkil ho.", example: "We face a formidable competitor.", translation: "Hamara saamna ek taakatwar competitor se hai." },
+      { word: "Foresight", meaning: "Bhavishya ki paristhitiyon ko pehle se samajhne ki kshamta.", example: "Her foresight saved the company money.", translation: "Uski door ki soch ne company ke paise bachaye." },
+      { word: "Friction", meaning: "Takraav ya aisi rukawat jo kaam mein dikkat paida kare.", example: "Poor communication creates friction within the team.", translation: "Kharab baatcheet se team mein takraav paida hota hai." },
+      { word: "Fulfill", meaning: "Kisi vaade ya zaroorat ko poora karna.", example: "We must fulfill our promises.", translation: "Humein apne vaade poore karne chahiye." },
+      { word: "Fundamental", meaning: "Kisi cheez se sambandhit buniyadi ya sabse zaroori.", example: "Trust is fundamental to business.", translation: "Business ke liye bharosa buniyadi cheez hai." },
+      { word: "Generate", meaning: "Kisi cheez ko paida karna ya utpann karna.", example: "This product generates revenue.", translation: "Yeh product aamdani paida karta hai." },
+      { word: "Gradual", meaning: "Jo dheere-dheere hota hai.", example: "We saw a gradual improvement.", translation: "Humne dheere-dheere sudhaar dekha." },
+      { word: "Grasp", meaning: "Achhi tarah samajhna / Mazbooti se pakadna.", example: "I quickly grasped the concept. / He grasped the handle.", translation: "Maine concept jaldi samajh liya. / Usne handle mazbooti se pakda." },
+      { word: "Grievance", meaning: "Kisi anyaay ya pareshani ko lekar shikayat.", example: "Employees can report their grievances.", translation: "Employees apni shikayatein bata sakte hain." },
+      { word: "Guarantee", meaning: "Pakki guarantee / Bharosa dena.", example: "There is no guarantee of success. / We guarantee product quality.", translation: "Safalta ki koi pakki guarantee nahi hai. / Hum product ki quality ki guarantee dete hain." },
+      { word: "Guidance", meaning: "Kisi ko sahi raasta dikhane wali salah.", example: "I need guidance from an expert.", translation: "Mujhe ek expert ki salah chahiye." },
+      { word: "Habitual", meaning: "Jo aadat ke roop mein baar-baar hota ho.", example: "He is a habitual reader.", translation: "Use niyamit roop se padhne ki aadat hai." },
+      { word: "Hinder", meaning: "Kisi kaam mein rukawat daalna.", example: "Delays can hinder progress.", translation: "Deri se tarakki mein rukawat aa sakti hai." },
+      { word: "Hypothesis", meaning: "Kisi baat ka aisa andaaza jise jaanchna baaki ho.", example: "We tested our hypothesis.", translation: "Humne apni parikalpana ki jaanch ki." },
+      { word: "Identify", meaning: "Kisi cheez ki pehchaan karna.", example: "We need to identify the problem.", translation: "Humein samasya ki pehchaan karni hai." },
+      { word: "Illustrate", meaning: "Udaharan ya tasveer se samjhana.", example: "Let me illustrate this with an example.", translation: "Mujhe ise ek udaharan se samjhane do." },
+      { word: "Implement", meaning: "Kisi plan ko asal mein lagu karna.", example: "We will implement the new system.", translation: "Hum naya system lagu karenge." },
+      { word: "Imply", meaning: "Seedhe na kehkar kisi baat ka sanket dena.", example: "His words imply that he disagrees.", translation: "Uski baatein sanket deti hain ki woh sahmat nahi hai." },
+      { word: "Incentive", meaning: "Kisi ko kaam karne ke liye prerit karne wala laabh.", example: "The company offered an incentive for better sales.", translation: "Company ne behtar sales ke liye protsahan rashi di." },
+      { word: "Incline", meaning: "Kisi taraf jhukav hona / Dhalan.", example: "I am inclined to accept the offer. / The road inclines sharply.", translation: "Mera jhukav offer sweekar karne ki taraf hai. / Sadak tezi se upar ki taraf dhalti hai." },
+      { word: "Incorporate", meaning: "Kisi cheez ko kisi bade system ya plan mein shamil karna.", example: "We incorporated customer feedback into the design.", translation: "Humne design mein customers ki salah shamil ki." },
+      { word: "Indicate", meaning: "Kisi baat ka sanket dena ya dikhana.", example: "The results indicate strong demand.", translation: "Nateeje zyada maang ka sanket dete hain." },
+      { word: "Indispensable", meaning: "Jiske bina kaam chalna mushkil ho, behad zaroori.", example: "Experience is indispensable in this role.", translation: "Is role mein anubhav behad zaroori hai." },
+      { word: "Inevitable", meaning: "Jise roka ya taala na ja sake.", example: "Some changes are inevitable.", translation: "Kuchh badlavon ko taala nahi ja sakta." },
+      { word: "Inferior", meaning: "Quality ya star mein doosre se kamtar.", example: "This fabric is inferior to the original.", translation: "Yeh kapda asli kapde se quality mein kamtar hai." },
+      { word: "Influence", meaning: "Asar daalna / Prabhav.", example: "Friends can influence our decisions. / Advertising has a strong influence on buyers.", translation: "Dost hamare faislon par asar daal sakte hain. / Advertising ka buyers par gehra asar hota hai." },
+      { word: "Inherent", meaning: "Jo kisi cheez ki fitrat ya mool gun ka hissa ho.", example: "Every business has inherent risks.", translation: "Har business mein kuchh jokhim uski fitrat ka hissa hote hain." },
+      { word: "Inhibit", meaning: "Kisi kaam ko rokna ya uski gati kam karna.", example: "Fear can inhibit learning.", translation: "Dar seekhne mein rukawat ban sakta hai." },
+      { word: "Initiate", meaning: "Kisi prakriya ya kaam ki shuruaat karna.", example: "We initiated a discussion with the supplier.", translation: "Humne supplier ke saath baatcheet shuru ki." },
+      { word: "Innovator", meaning: "Naye vichaar ya tareeke laane wala vyakti.", example: "The inventor was a successful innovator.", translation: "Woh avishkarak naye vichaar laane mein safal tha." },
+      { word: "Inspect", meaning: "Kisi cheez ki dhyan se jaanch karna.", example: "Inspect the garments before shipping.", translation: "Kapde bhejne se pehle unki jaanch karo." },
+      { word: "Instinct", meaning: "Bina zyada soche andar se aane wali sahaj samajh ya pratikriya.", example: "My first instinct was to wait.", translation: "Mere mann mein sabse pehla khayal intezaar karne ka aaya." },
+      { word: "Insufficient", meaning: "Zaroorat ke hisaab se kaafi na hona.", example: "We have insufficient funds.", translation: "Hamare paas paryaapt paise nahi hain." },
+      { word: "Integrate", meaning: "Alag-alag hisson ko jodkar ek saath kaam karne layak banana.", example: "We integrated sales and inventory records.", translation: "Humne sales aur inventory ke records ko jod diya." },
+      { word: "Intense", meaning: "Bahut tez ya gehra.", example: "The competition is intense.", translation: "Muqabla bahut tez hai." },
+      { word: "Intention", meaning: "Kisi kaam ko karne ka iraada.", example: "My intention is to improve quality.", translation: "Mera iraada quality behtar karna hai." },
+      { word: "Interfere", meaning: "Kisi ke kaam mein dakhal dena ya rukawat paida karna.", example: "Do not interfere with the inspection.", translation: "Jaanch mein dakhal mat do." },
+      { word: "Internal", meaning: "Kisi sanstha ya cheez ke andar se sambandhit.", example: "We have an internal meeting today.", translation: "Aaj hamari company ke andar ki meeting hai." },
+      { word: "Intricate", meaning: "Bahut bareek aur aapas mein jude hisson wala.", example: "The shirt has an intricate pattern.", translation: "Shirt par bahut bareek design hai." },
+      { word: "Intriguing", meaning: "Jo jaanne ki dilchaspi paida kare.", example: "Your proposal sounds intriguing.", translation: "Tumhara proposal dilchasp lag raha hai." },
+      { word: "Inventory", meaning: "Business ke paas maujood bechne ya istemal karne wala stock.", example: "We check our inventory every week.", translation: "Hum har hafte apna stock check karte hain." },
+      { word: "Invest", meaning: "Bhavishya mein faayde ke liye paise, samay ya mehnat lagana.", example: "We invest time in training.", translation: "Hum training mein samay lagate hain." },
+      { word: "Investigate", meaning: "Kisi baat ki sachchai ya kaaran jaanne ke liye jaanch karna.", example: "We need to investigate the complaint.", translation: "Humein shikayat ki jaanch karni hai." },
+      { word: "Ironic", meaning: "Jab asal mein jo ho woh ummeed ke vipreet aur ajeeb lage.", example: "It is ironic that the weather app failed during a storm.", translation: "Yeh ajeeb virodhabhaas hai ki toofaan ke waqt weather app hi band ho gaya." },
+      { word: "Isolate", meaning: "Kisi cheez ya vyakti ko alag kar dena.", example: "We isolated the damaged items.", translation: "Humne kharab saamaan ko alag kar diya." },
+      { word: "Issue", meaning: "Samasya ya mudda / Jaari karna.", example: "We discussed the issue. / The office issued a certificate.", translation: "Humne samasya par charcha ki. / Office ne certificate jaari kiya." },
+      { word: "Justify", meaning: "Kisi faisle ya kaam ke peeche uchit kaaran dena.", example: "Can you justify this expense?", translation: "Kya tum is kharch ka uchit kaaran bata sakte ho?" },
+      { word: "Keen", meaning: "Kisi cheez mein bahut dilchaspi rakhne wala.", example: "She is keen to learn business.", translation: "Woh business seekhne ki bahut ichchhuk hai." },
+      { word: "Landmark", meaning: "Mashhoor nishaani / Mahatvapurn padaav.", example: "The tower is a local landmark. / The first order was a landmark for our business.", translation: "Woh minaar ilaake ki mashhoor nishaani hai. / Pehla order hamare business ke liye ek mahatvapurn padaav tha." },
+      { word: "Launch", meaning: "Kisi product ya project ko shuru karna.", example: "We will launch a new clothing line.", translation: "Hum kapdon ki ek nayi series shuru karenge." },
+      { word: "Lean", meaning: "Kam barbaadi wala / Jhukna.", example: "We run a lean operation. / Do not lean against the door.", translation: "Hum kam barbaadi ke saath apna kaam chalate hain. / Darwaaze ke sahaare mat jhuko." },
+      { word: "Legacy", meaning: "Kisi ke baad chhodi hui pehchaan, parampara ya sampatti.", example: "The founder left a lasting legacy.", translation: "Founder ne ek lambe samay tak rehne wali pehchaan chhodi." },
+      { word: "Legitimate", meaning: "Kanooni ya uchit, jise sahi maana ja sake.", example: "This is a legitimate concern.", translation: "Yeh ek uchit chinta hai." },
+      { word: "Leverage", meaning: "Kisi saadhan ya faayde ka istemal karke behtar nateeja paana.", example: "We can leverage our local network.", translation: "Hum apne local network ka faayda utha sakte hain." },
+      { word: "Liability", meaning: "Kanooni ya aarthik zimmedari / Nuksaan ka kaaran.", example: "The company accepted liability for the damage. / Poor planning became a liability.", translation: "Company ne nuksaan ki zimmedari sweekar ki. / Kharab planning nuksaan ka kaaran ban gayi." },
+      { word: "Liberal", meaning: "Naye vichaaron aur alag nazariyon ko sweekar karne wala.", example: "Her parents have a liberal outlook.", translation: "Uske maata-pita ka nazariya khula hai." },
+      { word: "Limit", meaning: "Seema / Seemit karna.", example: "There is a limit to our budget. / We must limit unnecessary expenses.", translation: "Hamare budget ki ek seema hai. / Humein bekaar ke kharch seemit karne chahiye." },
+      { word: "Locate", meaning: "Kisi cheez ki jagah ka pata lagana.", example: "We need to locate the warehouse.", translation: "Humein godown ki jagah ka pata lagana hai." },
+      { word: "Lucrative", meaning: "Jismein achhi kamai ya munafa hone ki sambhavana ho.", example: "They found a lucrative opportunity.", translation: "Unhe achhi kamai ka ek mauka mila." },
+      { word: "Mandatory", meaning: "Jise karna niyamon ke hisaab se zaroori ho.", example: "Registration is mandatory for this event.", translation: "Is event ke liye registration zaroori hai." },
+      { word: "Marginal", meaning: "Bahut chhota ya mamooli.", example: "We noticed a marginal increase in sales.", translation: "Humne sales mein mamooli badhotri dekhi." },
+      { word: "Mature", meaning: "Samajhdaar ya poori tarah viksit.", example: "She gave a mature response.", translation: "Usne samajhdaari bhara jawab diya." },
+      { word: "Merge", meaning: "Do ya zyada cheezon ko mila dena.", example: "The two companies decided to merge.", translation: "Dono companies ne aapas mein milne ka faisla kiya." },
+      { word: "Merit", meaning: "Kisi cheez ki khoobi ya uske achha hone ka aadhar.", example: "This idea has merit.", translation: "Is idea mein kuchh achhi baat hai." },
+      { word: "Methodical", meaning: "Ek vyavasthit tareeke se, kadam-dar-kadam kaam karne wala.", example: "He is methodical in his work.", translation: "Woh apna kaam ek vyavasthit tareeke se karta hai." },
+      { word: "Modify", meaning: "Kisi cheez mein zaroorat ke hisaab se badlav karna.", example: "We need to modify the design.", translation: "Humein design mein badlav karna hai." },
+      { word: "Monitor", meaning: "Kisi cheez par lagataar nazar rakhna.", example: "We monitor production every day.", translation: "Hum har din production par nazar rakhte hain." },
+      { word: "Motivate", meaning: "Kisi ko kaam karne ke liye utsaahit karna.", example: "Clear goals motivate the team.", translation: "Saaf lakshya team ko utsaahit karte hain." },
+      { word: "Neglect", meaning: "Zaroori dhyan ya dekhbhaal na dena.", example: "Do not neglect product quality.", translation: "Product ki quality par dhyan dena mat chhodo." },
+      { word: "Neutral", meaning: "Kisi bhi paksh ka saath na lene wala.", example: "The manager remained neutral during the argument.", translation: "Bahas ke dauraan manager kisi bhi paksh mein nahi gaya." },
+      { word: "Notion", meaning: "Vichaar ya dharna.", example: "I disagree with that notion.", translation: "Main us dharna se sahmat nahi hoon." },
+      { word: "Notorious", meaning: "Kisi buri baat ke liye mashhoor.", example: "The road is notorious for traffic jams.", translation: "Yeh sadak traffic jam ke liye badnaam hai." },
+      { word: "Novel", meaning: "Naya aur pehle se alag / Upanyas.", example: "They proposed a novel solution. / She wrote a novel.", translation: "Unhone ek naya aur alag samadhan sujhaya. / Usne ek upanyas likha." },
+      { word: "Obligation", meaning: "Aisi zimmedari jise poora karna zaroori ho.", example: "We have an obligation to pay our suppliers.", translation: "Hamari zimmedari hai ki hum suppliers ko payment karein." },
+      { word: "Obscure", meaning: "Samajhne mein mushkil / Chhupa dena.", example: "The meaning of the sentence is obscure. / Clouds obscured the moon.", translation: "Vaakya ka matlab saaf nahi hai. / Baadalon ne chaand ko dhak diya." },
+      { word: "Occur", meaning: "Kisi ghatna ka hona.", example: "Mistakes can occur during production.", translation: "Production ke dauraan galtiyan ho sakti hain." },
+      { word: "Offset", meaning: "Kisi nuksaan ya asar ki bharpai karna.", example: "Higher sales helped offset rising costs.", translation: "Zyada sales ne badhte kharchon ki bharpai mein madad ki." },
+      { word: "Omit", meaning: "Kisi cheez ko chhod dena ya shamil na karna.", example: "Do not omit important details.", translation: "Zaroori details mat chhodo." },
+      { word: "Operate", meaning: "Machine chalana / Business chalana.", example: "Only trained staff can operate this machine. / They operate three shops.", translation: "Sirf trained staff hi yeh machine chala sakte hain. / Woh teen dukaanen chalate hain." },
+      { word: "Oppose", meaning: "Kisi vichaar, faisle ya kaam ka virodh karna.", example: "Some members opposed the proposal.", translation: "Kuchh members ne proposal ka virodh kiya." },
+      { word: "Optimal", meaning: "Maujooda paristhitiyon mein sabse behtar.", example: "We need to find the optimal price.", translation: "Humein sabse upyukt keemat dhoondhni hai." },
+      { word: "Ordinary", meaning: "Saadhaaran, jo khaas ya asadharan na ho.", example: "It was an ordinary working day.", translation: "Woh ek saadhaaran kaam ka din tha." },
+      { word: "Outcome", meaning: "Kisi kaam ya ghatna ka antim nateeja.", example: "We are waiting for the outcome.", translation: "Hum antim nateeje ka intezaar kar rahe hain." },
+      { word: "Outline", meaning: "Mukhya baaton ka sankshipt dhaancha / Batana.", example: "Please share an outline of the plan. / She outlined the next steps.", translation: "Kripya plan ki mukhya baatein batao. / Usne aage ke kadmon ki mukhya baatein batayi." },
+      { word: "Outweigh", meaning: "Kisi doosri cheez se zyada mahatva ya bhaar rakhna.", example: "The benefits outweigh the costs.", translation: "Faayde kharchon se zyada hain." },
+      { word: "Overall", meaning: "Kul milakar, samagra roop se.", example: "The overall quality is good.", translation: "Kul milakar quality achhi hai." },
+      { word: "Overlook", meaning: "Dhyan na dena / Upar se nazar aana.", example: "We overlooked a small error. / The office overlooks the market.", translation: "Hum ek chhoti galti par dhyan nahi de paaye. / Office se market nazar aata hai." },
+      { word: "Oversee", meaning: "Kisi kaam ki dekhrekh karna.", example: "She oversees the production process.", translation: "Woh production ki dekhrekh karti hai." },
+      { word: "Outstanding", meaning: "Shandaar / Baaki bacha hua.", example: "The team did an outstanding job. / We paid the outstanding balance.", translation: "Team ne shandaar kaam kiya. / Humne baaki rashi ka bhugtan kar diya." },
+      { word: "Participate", meaning: "Kisi gatividhi mein hissa lena.", example: "Everyone can participate in the meeting.", translation: "Har koi meeting mein hissa le sakta hai." },
+      { word: "Peculiar", meaning: "Ajeeb ya kisi cheez ki khaas aur alag visheshta wala.", example: "The machine makes a peculiar noise.", translation: "Machine ek ajeeb awaaz karti hai." },
+      { word: "Perceive", meaning: "Kisi cheez ko mehsoos karna ya kisi nazariye se samajhna.", example: "Customers perceive this brand as reliable.", translation: "Customers is brand ko bharosemand samajhte hain." },
+      { word: "Persist", meaning: "Mushkilon ke bawajood koshish jaari rakhna.", example: "If you persist, you will improve.", translation: "Agar tum koshish jaari rakhoge, toh tum behtar banoge." },
+      { word: "Pledge", meaning: "Kisi kaam ko karne ka gambhir vaada.", example: "They made a pledge to reduce waste.", translation: "Unhone barbaadi kam karne ka pakka vaada kiya." },
+      { word: "Precise", meaning: "Bilkul nirdharit aur sahi, jismein aspashtata na ho.", example: "We need precise measurements.", translation: "Humein bilkul sahi naap chahiye." },
+      { word: "Predict", meaning: "Maujooda jankari ke aadhar par bhavishya ka andaaza lagana.", example: "It is hard to predict next month's sales.", translation: "Agle mahine ki sales ka andaaza lagana mushkil hai." },
+      { word: "Preserve", meaning: "Kisi cheez ko kharab hone ya mitne se bachakar rakhna.", example: "Proper packaging helps preserve quality.", translation: "Sahi packaging quality ko banaye rakhne mein madad karti hai." },
+      { word: "Prevail", meaning: "Jeet haasil karna / Aam taur par maujood hona.", example: "Truth will prevail. / Different customs prevail in different regions.", translation: "Sach ki jeet hogi. / Alag-alag ilaakon mein alag riwaaz prachalit hain." }
+      { word: "Proficient", meaning: "Kisi kaam ko karne mein nipun.", example: "She is proficient in English.", translation: "Woh English mein nipun hai." },
+{ word: "Profound", meaning: "Bahut gehra ya gehra asar daalne wala.", example: "The book had a profound impact on me.", translation: "Kitaab ka mujh par gehra asar pada." },
+{ word: "Prohibit", meaning: "Kisi kaam ko karne se mana karna.", example: "The rules prohibit smoking inside the building.", translation: "Niyam building ke andar smoking karne se mana karte hain." },
+{ word: "Prominent", meaning: "Pramukh ya kisi kshetra mein mashhoor.", example: "He is a prominent businessman.", translation: "Woh ek pramukh vyapari hai." },
+{ word: "Promote", meaning: "Prachaar karna / Unche pad par badhana.", example: "We promote our products online. / They promoted her to manager.", translation: "Hum apne products ka online prachaar karte hain. / Unhone use manager ke pad par badhaya." },
+{ word: "Prompt", meaning: "Turant / Prerit karna.", example: "Thank you for your prompt response. / The complaint prompted us to act.", translation: "Turant jawab dene ke liye dhanyavaad. / Shikayat ne humein kadam uthane ke liye prerit kiya." },
+{ word: "Propose", meaning: "Kisi vichaar ya yojana ko sujhaav ke roop mein rakhna.", example: "I propose a different strategy.", translation: "Main ek alag rananeeti ka sujhaav deta hoon." },
+{ word: "Prosper", meaning: "Safal hona aur tarakki karna.", example: "Businesses prosper when customers trust them.", translation: "Jab customers bharosa karte hain toh businesses tarakki karte hain." },
+{ word: "Pursue", meaning: "Kisi lakshya ko haasil karne ke liye lagataar koshish karna.", example: "I want to pursue a career in business.", translation: "Main business mein career banana chahta hoon." },
+{ word: "Pursuit", meaning: "Kisi lakshya ko haasil karne ki koshish.", example: "The pursuit of knowledge takes time.", translation: "Gyaan haasil karne ki koshish mein samay lagta hai." },
+{ word: "Qualify", meaning: "Kisi kaam ke liye zaroori yogyata poori karna.", example: "You must qualify for the position.", translation: "Tumhe is pad ke liye zaroori yogyata poori karni hogi." },
+{ word: "Quantify", meaning: "Kisi cheez ko sankhya ya maatra mein batana.", example: "We need to quantify the losses.", translation: "Humein nuksaan ki maatra ka pata lagana hai." },
+{ word: "Quarrel", meaning: "Kisi se jhagda ya behas karna.", example: "They quarrel over money.", translation: "Woh paise ko lekar jhagadte hain." },
+{ word: "Query", meaning: "Kisi baat ke baare mein sawal ya poochhtaach.", example: "Please send your query by email.", translation: "Apna sawal email se bhejo." },
+{ word: "Quest", meaning: "Kisi cheez ko haasil karne ki lambi koshish ya talaash.", example: "He began a quest for knowledge.", translation: "Usne gyaan ki talaash shuru ki." },
+{ word: "Radical", meaning: "Bahut bada ya buniyadi badlav laane wala.", example: "The company needs a radical change.", translation: "Company ko ek buniyadi badlav ki zaroorat hai." },
+{ word: "Random", meaning: "Bina kisi nishchit pattern ya yojana ke chuna gaya.", example: "We selected a random sample.", translation: "Humne bina kisi nishchit kram ke ek sample chuna." },
+{ word: "Range", meaning: "Seema ya daayra / Alag-alag cheezon ka samuh.", example: "The price is within our range. / The shop offers a range of shirts.", translation: "Keemat hamare budget ke daayre mein hai. / Dukaan mein kai tarah ki shirts milti hain." },
+{ word: "Rare", meaning: "Jo bahut kam milta ya hota ho.", example: "Such mistakes are rare.", translation: "Aisi galtiyan bahut kam hoti hain." },
+{ word: "Rationalize", meaning: "Kisi kaam ya faisle ke peeche tark dena.", example: "He tried to rationalize his decision.", translation: "Usne apne faisle ke peeche tark dene ki koshish ki." },
+{ word: "React", meaning: "Kisi ghatna par pratikriya dena.", example: "Customers react differently to price changes.", translation: "Keemat badalne par customers alag-alag pratikriya dete hain." },
+{ word: "Reassure", meaning: "Kisi ki chinta kam karne ke liye bharosa dilana.", example: "We reassured the customer about the delivery.", translation: "Humne customer ko delivery ke baare mein bharosa dilaya." },
+{ word: "Rebuild", meaning: "Kisi cheez ko dobara banana ya khada karna.", example: "We need to rebuild customer trust.", translation: "Humein customers ka bharosa dobara banana hai." },
+{ word: "Recession", meaning: "Aarthik mandi.", example: "Many businesses struggle during a recession.", translation: "Aarthik mandi mein kai businesses ko mushkil hoti hai." },
+{ word: "Recognize", meaning: "Pehchanna / Mahatva dena.", example: "I recognized him immediately. / The company recognized her efforts.", translation: "Maine use turant pehchaan liya. / Company ne uski mehnat ko mahatva diya." },
+{ word: "Recommend", meaning: "Kisi cheez ki salah dena.", example: "I recommend checking the price first.", translation: "Main pehle keemat check karne ki salah deta hoon." },
+{ word: "Reconcile", meaning: "Matbhed door karna / Records ka milaan karna.", example: "They reconciled after the argument. / We reconcile our accounts every month.", translation: "Behas ke baad unhone apne matbhed door kar liye. / Hum har mahine apne accounts ka milaan karte hain." },
+{ word: "Recover", meaning: "Sambhalna / Wapas paana.", example: "Sales are starting to recover. / We recovered the missing documents.", translation: "Sales dobara sambhalne lagi hai. / Humne khoye hue documents wapas paa liye." },
+{ word: "Recruit", meaning: "Naye logon ko kaam ke liye chunna aur jodna.", example: "We need to recruit skilled workers.", translation: "Humein hunarmand logon ko kaam par rakhna hai." },
+{ word: "Reduce", meaning: "Kisi cheez ki maatra ya star kam karna.", example: "We must reduce production costs.", translation: "Humein production ka kharch kam karna hoga." },
+{ word: "Refer", meaning: "Kisi ko kisi taraf bhejna ya ishara karna.", example: "Please refer to the manual.", translation: "Kripya manual dekho." },
+{ word: "Refine", meaning: "Kisi cheez ko aur behtar aur sateek banana.", example: "We need to refine our strategy.", translation: "Humein apni rananeeti ko aur behtar banana hai." },
+{ word: "Reflect", meaning: "Wapas dikhana / Gehra vichaar karna.", example: "Mirrors reflect light. / Take time to reflect on your mistakes.", translation: "Aaine roshni ko wapas lautate hain. / Apni galtiyon par sochne ke liye samay lo." },
+{ word: "Reform", meaning: "Kisi system mein sudhaar ke liye badlav karna.", example: "They plan to reform the education system.", translation: "Woh shiksha vyavastha mein sudhaar karne ki yojana bana rahe hain." },
+{ word: "Regain", meaning: "Khoyi hui cheez ya kshamta dobara haasil karna.", example: "It takes time to regain trust.", translation: "Bharosa dobara haasil karne mein samay lagta hai." },
+{ word: "Regulate", meaning: "Niyamon ke zariye kisi cheez ko niyantrit karna.", example: "The government regulates the industry.", translation: "Sarkar industry ko niyamon ke zariye niyantrit karti hai." },
+{ word: "Reinforce", meaning: "Kisi cheez ko aur mazboot banana.", example: "Good results reinforce our confidence.", translation: "Achhe nateeje hamara aatmavishwas aur mazboot karte hain." },
+{ word: "Reject", meaning: "Kisi offer, vichaar ya cheez ko asweekar karna.", example: "The buyer rejected our offer.", translation: "Buyer ne hamara offer thukra diya." },
+{ word: "Relate", meaning: "Kisi cheez ko doosri cheez se jodna ya sambandh rakhna.", example: "These problems relate to delivery.", translation: "Ye samasyaen delivery se judi hain." },
+{ word: "Release", meaning: "Jaari karna / Azaad karna.", example: "The company released a new product. / They released the bird.", translation: "Company ne ek naya product jaari kiya. / Unhone pakshi ko azaad kar diya." },
+{ word: "Relieve", meaning: "Kisi takleef, dabaav ya zimmedari ko kam karna.", example: "Hiring an assistant will relieve some pressure.", translation: "Ek assistant rakhne se kuchh dabaav kam hoga." },
+{ word: "Reluctance", meaning: "Koi kaam karne mein hichkichahat.", example: "I noticed his reluctance to speak.", translation: "Maine uske bolne mein hichkichahat dekhi." },
+{ word: "Remedy", meaning: "Kisi samasya ka upaay ya ilaaj.", example: "We need a practical remedy.", translation: "Humein ek vyavaharik upaay chahiye." },
+{ word: "Remark", meaning: "Tippani / Zikr karna.", example: "His remark surprised everyone. / She remarked that the shop was busy.", translation: "Uski tippani ne sabko hairaan kiya. / Usne kaha ki dukaan mein kaafi bheed thi." },
+{ word: "Remarkable", meaning: "Asadharan ya dhyan dene layak.", example: "The team made remarkable progress.", translation: "Team ne asadharan tarakki ki." },
+{ word: "Remain", meaning: "Kisi sthiti mein bane rehna ya baaki rehna.", example: "Please remain calm.", translation: "Kripya shaant raho." },
+{ word: "Rely", meaning: "Kisi vyakti ya cheez par bharosa karna.", example: "We rely on local suppliers.", translation: "Hum local suppliers par bharosa karte hain." },
+{ word: "Remarkably", meaning: "Asadharan roop se.", example: "The machine is remarkably quiet.", translation: "Machine asadharan roop se kam awaaz karti hai." },
+{ word: "Remove", meaning: "Kisi cheez ko hata dena.", example: "Remove the damaged pieces.", translation: "Kharab tukdon ko hata do." },
+{ word: "Render", meaning: "Seva dena / Kisi sthiti mein kar dena.", example: "They rendered assistance to the team. / The delay rendered the plan useless.", translation: "Unhone team ko madad di. / Deri ne plan ko bekaar bana diya." },
+{ word: "Renew", meaning: "Dobara naya karna ya avadhi badhana.", example: "We need to renew the agreement.", translation: "Humein agreement ki avadhi badhani hai." },
+{ word: "Renowned", meaning: "Kisi khaas kaam ke liye bahut mashhoor.", example: "The city is renowned for its textiles.", translation: "Yeh shehar apne kapdon ke liye mashhoor hai." },
+{ word: "Repair", meaning: "Kisi kharab cheez ko theek karna.", example: "We need to repair the machine.", translation: "Humein machine theek karni hai." },
+{ word: "Replace", meaning: "Kisi cheez ki jagah doosri cheez rakhna.", example: "We replaced the old equipment.", translation: "Humne purane equipment ko naye se badal diya." },
+{ word: "Replicate", meaning: "Bilkul waisi hi nakal ya doosra roop banana.", example: "It is difficult to replicate this design.", translation: "Is design ko bilkul waise hi dobara banana mushkil hai." },
+{ word: "Represent", meaning: "Kisi ka pratinidhitva karna.", example: "I represent the company.", translation: "Main company ka pratinidhitva karta hoon." },
+{ word: "Reputation", meaning: "Kisi vyakti ya business ki logon mein pehchaan aur chhavi.", example: "The shop has a good reputation.", translation: "Dukaan ki achhi saakh hai." },
+{ word: "Request", meaning: "Kisi cheez ke liye anurodh karna.", example: "I requested a sample.", translation: "Maine ek sample maanga." },
+{ word: "Require", meaning: "Kisi cheez ki zaroorat hona.", example: "This job requires patience.", translation: "Is kaam ke liye dhairya ki zaroorat hai." },
+{ word: "Resemble", meaning: "Kisi vyakti ya cheez jaisa dikhna.", example: "This shirt resembles the original design.", translation: "Yeh shirt asli design jaisi dikhti hai." },
+{ word: "Reserve", meaning: "Bachakar rakhna / Book karna.", example: "We reserve some money for emergencies. / Please reserve a table.", translation: "Hum kuchh paise aapatkaal ke liye bachakar rakhte hain. / Kripya ek table pehle se book kar lo." },
+{ word: "Reside", meaning: "Kisi jagah par rehna.", example: "They reside near the factory.", translation: "Woh factory ke paas rehte hain." },
+{ word: "Resist", meaning: "Virodh karna ya khud ko rokna.", example: "It is hard to resist temptation.", translation: "Laalach ko rokna mushkil hota hai." },
+{ word: "Restore", meaning: "Kisi cheez ko uski pehli achhi sthiti mein wapas laana.", example: "The repairs restored the machine.", translation: "Marammat se machine dobara achhi sthiti mein aa gayi." },
+{ word: "Restrict", meaning: "Kisi cheez par seema ya pabandi lagana.", example: "The company restricts access to the warehouse.", translation: "Company godown mein pravesh par pabandi lagati hai." },
+{ word: "Retain", meaning: "Kisi cheez ko apne paas banaye rakhna.", example: "Good service helps retain customers.", translation: "Achhi service customers ko banaye rakhne mein madad karti hai." },
+{ word: "Retrieve", meaning: "Kisi cheez ko dhoondhkar wapas laana ya nikaalna.", example: "I retrieved the file from the cabinet.", translation: "Maine almari se file nikaali." },
+{ word: "Revenue", meaning: "Business ko bikri ya services se milne wali kul aamdani.", example: "The company increased its revenue.", translation: "Company ne apni kul aamdani badhai." },
+{ word: "Reverse", meaning: "Kisi disha ya faisle ko ulta karna.", example: "They reversed their decision.", translation: "Unhone apna faisla badal diya." },
+{ word: "Revise", meaning: "Kisi cheez ko dobara dekhkar usmein sudhaar karna.", example: "We need to revise the budget.", translation: "Humein budget dobara dekhkar usmein sudhaar karna hai." },
+{ word: "Rigid", meaning: "Sakht ya jo aasani se badalne ko taiyaar na ho.", example: "The rules are too rigid.", translation: "Niyam zaroorat se zyada sakht hain." },
+{ word: "Rival", meaning: "Muqabla karne wala pratiyogi.", example: "Our rival launched a cheaper product.", translation: "Hamare pratiyogi ne ek sasta product launch kiya." },
+{ word: "Robust", meaning: "Mazboot aur mushkil paristhitiyon mein bhi achha kaam karne wala.", example: "We need a robust production system.", translation: "Humein ek mazboot production system chahiye." },
+{ word: "Rough", meaning: "Khurdura / Andazatan.", example: "The fabric feels rough. / Give me a rough estimate.", translation: "Kapda khurdura lagta hai. / Mujhe ek andaza batao." },
+{ word: "Route", meaning: "Kisi jagah tak pahunchne ka raasta.", example: "This is the shortest route to the market.", translation: "Yeh market tak pahunchne ka sabse chhota raasta hai." },
+{ word: "Routine", meaning: "Roz ya niyamit roop se kiya jaane wala kaam.", example: "Reading is part of my daily routine.", translation: "Padhna meri roz ki dincharya ka hissa hai." },
+{ word: "Rural", meaning: "Gaon ya grameen ilaake se sambandhit.", example: "We supply goods to rural markets.", translation: "Hum grameen bazaaron mein saamaan supply karte hain." },
+{ word: "Satisfy", meaning: "Kisi ki zaroorat ya ummeed ko poora karna.", example: "Our products must satisfy customer needs.", translation: "Hamare products ko customers ki zarooratein poori karni chahiye." },
+{ word: "Scarcity", meaning: "Kisi cheez ki kami.", example: "Water scarcity affects production.", translation: "Paani ki kami production ko prabhavit karti hai." },
+{ word: "Schedule", meaning: "Kaam aur samay ki yojana / Samay tay karna.", example: "We have a busy schedule. / We scheduled a meeting for Monday.", translation: "Hamara kaam ka schedule kaafi bhara hua hai. / Humne Somvaar ke liye meeting tay ki." },
+{ word: "Secure", meaning: "Surakshit / Haasil karna.", example: "The warehouse is secure. / We secured a new contract.", translation: "Godown surakshit hai. / Humne ek naya contract haasil kiya." },
+{ word: "Select", meaning: "Kai vikalpon mein se chunna.", example: "Select the best supplier.", translation: "Sabse achhe supplier ko chuno." },
+{ word: "Seldom", meaning: "Bahut kam baar.", example: "He seldom arrives late.", translation: "Woh bahut kam baar der se aata hai." },
+{ word: "Separate", meaning: "Kisi cheez ko doosri cheez se alag karna.", example: "Separate the damaged products.", translation: "Kharab products ko alag karo." },
+{ word: "Sequence", meaning: "Kisi cheez ka nishchit kram.", example: "Follow the correct sequence.", translation: "Sahi kram ka paalan karo." },
+{ word: "Shift", meaning: "Jagah badalna / Paali.", example: "We shifted the machines upstairs. / My shift starts at nine.", translation: "Humne machines ko upar le gaya. / Meri kaam ki paali nau baje shuru hoti hai." },
+{ word: "Shortage", meaning: "Zaroorat ke muqaable kisi cheez ki kami.", example: "The factory faces a shortage of fabric.", translation: "Factory mein kapde ki kami hai." },
+{ word: "Sufficient", meaning: "Zaroorat ke liye kaafi.", example: "We have sufficient time.", translation: "Hamare paas kaafi samay hai." },
+{ word: "Superior", meaning: "Quality ya kshamta mein behtar.", example: "This material is superior to the old one.", translation: "Yeh material purane wale se behtar hai." },
+{ word: "Surpass", meaning: "Kisi se aage nikal jaana ya kisi seema se zyada ho jaana.", example: "Sales surpassed our expectations.", translation: "Sales hamari ummeedon se zyada hui." },
+{ word: "Surplus", meaning: "Zaroorat se zyada bachi hui maatra.", example: "We sold the surplus stock.", translation: "Humne zaroorat se zyada bacha hua stock bech diya." },
+{ word: "Survey", meaning: "Logon se jankari lekar kisi vishay ka adhyayan.", example: "We conducted a customer survey.", translation: "Humne customers ka survey kiya." },
+{ word: "Sustain", meaning: "Kisi cheez ko lambe samay tak jaari rakhna.", example: "We must sustain this growth.", translation: "Humein is tarakki ko jaari rakhna hoga." },
+{ word: "Swift", meaning: "Bahut tez ya jaldi hone wala.", example: "The team took swift action.", translation: "Team ne turant kadam uthaya." },
+{ word: "Tackle", meaning: "Kisi samasya ka saamna karke use suljhane ki koshish karna.", example: "We need to tackle rising costs.", translation: "Humein badhte kharchon se nipatna hai." },
+{ word: "Tangible", meaning: "Jise chhua ja sake ya jiska saaf nateeja dikhai de.", example: "We need tangible results.", translation: "Humein saaf dikhne wale nateeje chahiye." },
+{ word: "Temporary", meaning: "Asthaayi, jo kuchh samay ke liye ho.", example: "This is a temporary arrangement.", translation: "Yeh kuchh samay ke liye ki gayi vyavastha hai." },
+{ word: "Tend", meaning: "Aksar kisi tarah ka vyavahaar karna ya kisi taraf jhukav hona.", example: "Prices tend to rise in winter.", translation: "Sardiyon mein keematein aksar badhti hain." },
+{ word: "Thoroughly", meaning: "Poori tarah se aur bareeki se.", example: "Check the order thoroughly.", translation: "Order ki poori tarah se jaanch karo." },
+{ word: "Thrive", meaning: "Achhi tarah viksit hona ya safal hona.", example: "Small businesses thrive in supportive markets.", translation: "Sahayak bazaaron mein chhote businesses achhi tarah tarakki karte hain." }
+    ];
+
+    // Page pe dikhana
+    const list = document.getElementById('list');
+    list.innerHTML = words.map(item => `
+      <div class="word-card">
+        <div class="word">${item.word}</div>
+        <div class="meaning">
+          <div class="label">Meaning</div>
+          ${item.meaning}
+        </div>
+        <div class="example">
+          <div class="label">Example</div>
+          ${item.example}
+        </div>
+        <div class="translation">
+          <div class="label">Translation</div>
+          ${item.translation}
+        </div>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>
